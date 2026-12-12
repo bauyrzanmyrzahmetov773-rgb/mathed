@@ -1,0 +1,9 @@
+{% if material.file_type in ['video','link'] %}
+<section class="panel gap-top" id="lesson-sequence" data-lesson="{{ material.id }}">
+<span class="eyebrow">01 ВИДЕО → 02 СЛАЙД → 03 ТЕСТ</span><h3 class="gap-top">Сабақты бірге бекітейік</h3>
+{% include '_lesson_slides.html' %}<div class="flex" style="gap:12px;flex-wrap:wrap">
+
+{% if bundle_questions(material) %}<a class="button" id="lesson-test-link" href="/tests?lesson_id={{ material.id }}" {% if not bundle_unlocked(material) %}hidden style="display:none"{% endif %}>Тест тапсыру ↗</a><p id="lesson-test-hint" role="status" {% if bundle_unlocked(material) %}hidden{% endif %}>Видео аяқталған соң «Тест тапсыру» батырмасы ашылады.</p>{% else %}<p class="tiny">Осы сабақтың тесті әзірге қосылмаған.</p>{% endif %}
+</div>{% if session.get('is_curator') %}<a class="button secondary small gap-top" href="/curator/lesson/{{ material.id }}/edit">Видео, слайд және тестті өңдеу ✎</a>{% endif %}
+</section><script src="/static/video-resume.js?v=1" defer></script><script src="/static/lesson-sequence.js?v=3" defer></script>
+{% endif %}

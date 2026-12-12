@@ -1,0 +1,7 @@
+.slide-library-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.slide-library-icon{width:46px;height:46px;color:#139bc2;background:#e8f7fb;padding:9px;border-radius:12px}
+.slide-library-card h2{font-size:21px;overflow-wrap:anywhere;margin:0}
+.slide-library-card>.button{margin-top:auto}
+.slide-library-viewer{min-width:0;overflow:hidden}
+.slide-library-viewer canvas{max-width:100%}
+@media(max-width:480px){.slide-library-viewer{padding:10px}.slide-library-card h2{font-size:19px}}

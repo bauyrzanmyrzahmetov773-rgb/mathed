@@ -1,0 +1,28 @@
+/* Icon-only navigation, with accessible Kazakh names and native tooltips. */
+body.has-bottom-nav { padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
+.bottom-nav {
+  position: fixed; z-index: 40; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: min(720px, 100%); display: grid; grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 3px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: #fff; border: 1px solid #e4edf7; border-bottom: 0;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -5px 24px #253e6010;
+  box-sizing: border-box;
+}
+.bottom-nav-link {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-width: 0; min-height: 52px; border-radius: 17px; color: #839bc1;
+  text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: color .18s ease, background-color .18s ease, transform .18s ease;
+}
+.bottom-nav-link svg { display: block; width: 23px; height: 23px; pointer-events: none; }
+.bottom-nav-label { display: none; }
+.bottom-nav-link:hover { color: #3368ff; background: #f4f8ff; }
+.bottom-nav-link[aria-current="page"] { color: #2864ff; background: #edf5ff; }
+.bottom-nav-link:active { transform: scale(.91); background: #e1edff; }
+.bottom-nav-link:focus-visible { outline: 2px solid #2864ff; outline-offset: -2px; }
+.bottom-nav-unread { position: absolute; top: 2px; right: 2px; min-width: 16px; padding: 1px 4px; border-radius: 10px; background: #ed536b; color: #fff; font-size: 9px; line-height: 14px; font-weight: 700; text-align: center; }
+.bottom-nav-unread[hidden] { display: none; }
+.header-profile { margin-left: auto; flex-shrink: 0; }
+.has-bottom-nav .toast { bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
+@media(max-width:760px) { .bottom-nav { padding-left: 5px; padding-right: 5px; gap: 1px; } }
+@media(prefers-reduced-motion:reduce) { .bottom-nav-link { transition: none; } }

@@ -1,0 +1,11 @@
+{% if current_user.is_authenticated %}
+<div class="header-tools">
+  <a class="header-tool" href="/notifications" title="Хабарландырулар" aria-label="Хабарландырулар" {% if request.path=='/notifications' %}aria-current="page"{% endif %}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 21h6"/></svg>
+  </a>
+  <details class="help-menu" id="contact-tools" data-compact-menu>
+    <summary class="header-tool" aria-label="Көмек және байланыс" title="Көмек және байланыс"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17v1"/></svg></summary>
+    <div class="help-menu-panel"><strong>Көмек және байланыс</strong><a href="/messages">Кураторға жазу</a><a href="https://t.me/MathEdBot" target="_blank" rel="noopener noreferrer">Telegram оқу боты ↗</a><a href="https://wa.me/77473102240" target="_blank" rel="noopener noreferrer">WhatsApp арқылы жазу ↗</a><a href="/#faq">Жиі қойылатын сұрақтар</a></div>
+  </details>
+</div>
+{% endif %}

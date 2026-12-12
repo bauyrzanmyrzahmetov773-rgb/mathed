@@ -1,0 +1,4 @@
+<nav class="graduate-subjects" aria-label="Магистратура пәндері">
+{% for key,label in graduate_subjects.items() %}<a class="graduate-subject {{ 'active' if subject==key }}" href="{{ url_for('graduate.section',subject=key,section=section or 'lessons') }}" {% if subject==key %}aria-current="page"{% endif %}><span aria-hidden="true">{{ {'english':'Aa','mathematics':'∑','methodology':'▤'}[key] }}</span><strong>{{ label }}</strong></a>{% endfor %}
+</nav>
+{% if subject %}<nav class="tabs graduate-tabs" aria-label="Оқу бөлімдері">{% for key,label in graduate_sections.items() if key==(section or 'lessons') %}<a href="{{ url_for('graduate.section',subject=subject,section=key) }}" class="{{ 'active' if section==key }}" {% if section==key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endif %}

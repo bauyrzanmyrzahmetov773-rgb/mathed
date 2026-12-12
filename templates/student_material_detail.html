@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ material.title }} · Материалдар · MathEd{% endblock %}
+{% block content %}
+<a href="{{ url_for('student_materials.index',category=material.category) }}" class="tiny muted">← Материалдарға оралу</a>
+<div class="page-heading gap-top"><div><span class="tag">{{ dict(categories).get(material.category,material.category) }}</span><h1 class="gap-top">{{ material.title }}</h1></div></div>
+<div class="panel slide-library-viewer">
+{% if not safe_path %}<p>Слайд файлы қолжетімсіз. Кураторға хабарласыңыз.</p>
+{% elif is_word_material(material) %}{% set word_item=material %}{% include '_word_viewer.html' %}{% elif is_pdf %}{% include '_pdf_viewer.html' %}
+{% else %}<h2>Сабақ презентациясы</h2><p>PowerPoint файлын жүктеп, құрылғыңызда ашыңыз. Бет ішінде көрсету үшін PDF нұсқасы қажет.</p><a class="button" href="{{ safe_path }}" download>Слайдты жүктеу ↓</a>{% endif %}
+</div>
+{% include '_material_navigation.html' %}
+{% if parent %}<a class="button secondary gap-top" href="{{ url_for('workspace.lesson',material_id=parent.id) }}">Осы слайдтың бейнесабағын ашу ↗</a>{% endif %}
+{% endblock %}

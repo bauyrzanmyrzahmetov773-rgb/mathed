@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Материалдар · MathEd{% endblock %}
+{% block content %}
+{% set heading='Материалдар' %}{% set description='Өз сыныбыңыздың слайдтары мен Word материалдарын ашып, тақырыптарды қайталаңыз.' %}{% include '_heading.html' %}
+<form class="filter-bar" method="get" action="/materials">
+<input type="search" name="q" value="{{ query }}" placeholder="Материал атауын іздеу…" aria-label="Материал атауы">
+<select name="category" aria-label="Сынып"><option value="all">Барлық сынып</option>{% for key,label in categories %}<option value="{{ key }}" {{ 'selected' if selected_category==key }}>{{ label }}</option>{% endfor %}</select>
+{% if assigned_grade|default(none) in [none,'magistratura'] %}
+<select name="subject" aria-label="Магистратура пәні"><option value="all">Барлық пән</option>{% for key,label in graduate_subjects.items() %}<option value="{{ key }}" {{ 'selected' if selected_subject==key }}>{{ label }}</option>{% endfor %}</select>
+{% endif %}
+<button class="button small" type="submit">Іздеу</button><a class="button secondary small" href="/materials">Тазарту</a>
+</form>
+<div class="section-head"><span class="tiny muted">{{ materials|length }} материал табылды</span></div>
+{% if materials %}{% set row_kind='materials' %}{% include '_ordered_rows.html' %}{% else %}<div class="empty"><h2>Материал табылмады</h2><p>Іздеу сөзін немесе сүзгіні өзгертіңіз. Материалдар қосылғанда осы жерде көрінеді.</p><a href="/materials" class="button small">Барлық материалдар</a></div>{% endif %}
+{% endblock %}

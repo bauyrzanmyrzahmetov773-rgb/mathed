@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ graduate_subjects.get(subject,'Магистратура') }} · MathEd{% endblock %}
+{% block content %}
+<a href="{{ url_for('graduate.index',section=section or 'lessons') }}" class="tiny">Магистратура</a>
+<div class="page-heading"><div><span class="eyebrow">МАГИСТРАТУРА</span><h1>{{ graduate_subjects.get(subject,'Пәнді таңдаңыз') }}</h1><p>{{ 'Сабақтарды оқыңыз, материалдарды қараңыз және тест тапсырыңыз.' if subject else 'Дайындықты қажетті пәннен бастаңыз.' }}</p></div></div>
+{% if not subject and section!='tests' %}{% include '_course_tabs.html' %}{% endif %}{% include '_graduate_nav.html' %}
+{% if subject %}
+<div class="section-head"><h2>{{ graduate_sections[section] }}</h2>{% if session.get('is_curator') %}<a class="button small" href="{{ '/curator/manage/questions/new' if section=='tests' else '/curator' }}?category=magistratura&amp;graduate_subject={{ subject }}&amp;graduate_section={{ section }}{{ '#upload' if section!='tests' else '' }}">{{ 'Тест сұрағын қосу' if section=='tests' else 'Сабақ қосу' if section=='lessons' else 'Материал қосу' }} +</a>{% endif %}</div>
+{% if section=='tests' %}{% include '_graduate_lesson_tests.html' %}{% endif %}
+{% if section=='tests' and question_count %}<article class="panel"><h3>{{ graduate_subjects[subject] }} — тест</h3><p>{{ question_count }} сұрақ · 45 минут</p><a class="button" href="{{ url_for('tests',category='magistratura',variant='graduate-'+subject) }}">Тестті бастау ↗</a>{% if session.get('is_curator') %}<a class="button secondary small" href="/curator/test-set?category=magistratura&amp;variant=graduate-{{ subject }}">Өңдеу</a><form method="post" action="/curator/test-set?category=magistratura&amp;variant=graduate-{{ subject }}" onsubmit="return confirm('Осы тестті өшіресіз бе?')"><input type="hidden" name="csrf_token" value="{{ workspace_csrf() }}"><button class="button secondary small" style="color:#dc2626">Өшіру</button></form>{% endif %}</article>
+{% elif materials %}{% set row_kind=section %}{% include '_ordered_rows.html' %}
+{% elif not (section=='tests' and graduate_lesson_tests(subject)) %}<div class="empty"><h2>Бұл бөлімге әлі {{ 'тест' if section=='tests' else 'сабақ' if section=='lessons' else 'материал' }} қосылмаған</h2><p>Куратор қосқаннан кейін осы жерде көрсетіледі.</p></div>{% endif %}
+{% endif %}
+{% endblock %}

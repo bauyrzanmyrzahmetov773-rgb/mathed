@@ -1,0 +1,35 @@
+{% if current_user.is_authenticated %}
+{% set nav_items = [
+ ('/', 'Басты бет', 'M3 10l9-8 9 8 M5 9v12h5v-7h4v7h5V9', request.path=='/'),
+ ('/dashboard', 'Менің кабинетім', 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z', request.path in ['/dashboard','/stats','/results','/leaderboard']),
+ ('/lessons', 'Сабақтар', 'M12 5v16 M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1', request.path.startswith('/lesson') or request.path=='/courses' or request.path.startswith('/magistratura')),
+ ('/materials', 'Материалдар', 'M3 3h18v13H3z M8 21l4-5 4 5 M7 7h10 M7 11h6', request.path.startswith('/materials')),
+ ('/tests', 'Тесттер', 'M9 4H5v18h14V4h-4 M9 2h6v4H9z M8 11l2 2 5-5 M8 17h8', request.path.startswith('/tests')),
+ ('/formulas', 'Формула', 'M19 4H6l7 8-7 8h13 M18 3v3 M18 18v3', request.path.startswith('/formulas')),
+ ('/homework', 'Үй тапсырмасы', 'M5 3h11l3 3v15H5z M15 3v4h4 M8 11h8 M8 15h8 M8 18h5', request.path.startswith('/homework')),
+ ('/messages', 'Хабарламалар', 'M21 11a8 8 0 0 1-8 8H6l-4 3V11a9 9 0 0 1 19 0Z M7 10h10 M7 14h6', request.path.startswith('/messages')),
+ ('/planner', 'Менің оқу жоспарым', 'M4 5h16v16H4z M8 2v6 M16 2v6 M4 10h16 M8 14h2 M14 14h2 M8 18h2', request.path in ['/planner','/learning-plan']),
+ ('/chat', 'ЖИ көмекші', 'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z', request.path.startswith('/chat'))
+] %}
+{% if session.get('is_curator') or current_user.role=='curator' %}
+{% set nav_items = nav_items + [('/curator','Куратор кабинеті','M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5',request.path.startswith('/curator'))] %}
+{% elif current_user.role=='admin' %}
+{% set nav_items = nav_items + [('/admin','Басқару','M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5',request.path.startswith('/admin'))] %}
+{% endif %}
+{% set mobile_primary = ['/dashboard','/lessons','/tests','/homework'] %}
+{% set count = message_unread() %}
+{% macro nav_link(href,label,icon,active,extra='') %}
+<a class="bottom-nav-link {{ extra }}" href="{{ href }}" aria-label="{{ label }}" title="{{ label }}" {% if active %}aria-current="page"{% endif %}>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icon }}"/></svg>
+<span class="bottom-nav-label">{{ label }}</span>
+{% if href=='/messages' %}<span class="bottom-nav-unread" data-message-unread {% if not count %}hidden{% endif %}>{{ '99+' if count>99 else count }}</span>{% endif %}
+</a>
+{% endmacro %}
+<nav id="main-section-nav" class="bottom-nav compact-nav" aria-label="Негізгі мәзір">
+{% for href,label,icon,active in nav_items %}{{ nav_link(href,label,icon,active,'mobile-primary' if href in mobile_primary else 'desktop-nav-item') }}{% endfor %}
+<details class="mobile-more" data-compact-menu>
+<summary class="bottom-nav-link" aria-label="Тағы бөлімдер" title="Тағы бөлімдер"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span class="bottom-nav-unread" data-message-unread {% if not count %}hidden{% endif %}>{{ '99+' if count>99 else count }}</span></summary>
+<div class="more-menu"><strong class="more-menu-title">Тағы бөлімдер</strong>{% for href,label,icon,active in nav_items if href not in mobile_primary %}{{ nav_link(href,label,icon,active) }}{% endfor %}</div>
+</details>
+</nav>
+{% endif %}

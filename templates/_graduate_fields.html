@@ -1,0 +1,10 @@
+{% macro graduate_fields(record=none,mode='material') %}
+{% set stored=graduate_placement(record) if record else ('','') %}
+{% set chosen=request.form.get('graduate_subject',request.args.get('graduate_subject',stored[0])) %}
+{% set destination=request.form.get('graduate_section',request.args.get('graduate_section',stored[1])) %}
+<fieldset class="graduate-fields" data-graduate-fields><legend>Магистратураға орналастыру</legend>
+<label>Пән<select name="graduate_subject"><option value="">Пәнді таңдаңыз</option>{% for key,label in graduate_subjects.items() %}<option value="{{ key }}" {{ 'selected' if chosen==key }}>{{ label }}</option>{% endfor %}</select></label>
+<label>Бөлім<select name="graduate_section">{% if mode=='question' %}<option value="tests">Тест</option>{% elif mode=='bundle' %}<option value="lessons">Сабақ</option>{% else %}<option value="">Бөлімді таңдаңыз</option>{% for key,label in [('lessons','Сабақ'),('materials','Материал')] %}<option value="{{ key }}" {{ 'selected' if destination==key }}>{{ label }}</option>{% endfor %}{% endif %}</select></label>
+{% if mode=='bundle' %}<p class="tiny">Бейне — «Сабақ», слайд — «Материал», сұрақтар — сол пәннің «Тест» бөліміне сақталады.</p>{% endif %}
+</fieldset>
+{% endmacro %}

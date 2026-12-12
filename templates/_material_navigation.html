@@ -1,0 +1,12 @@
+<nav class="material-pager" aria-label="Слайд материалдары арасында ауысу">
+{% if material_nav.previous %}
+<a class="material-pager-item" href="{{ url_for('student_materials.detail',material_id=material_nav.previous.id) }}" rel="prev"><strong>← Алдыңғы сабақ</strong><span>{{ material_nav.previous.title }}</span></a>
+{% else %}
+<span class="material-pager-item is-disabled" aria-disabled="true"><strong>← Алдыңғы сабақ</strong><span>Бұл — алғашқы материал</span></span>
+{% endif %}
+{% if material_nav.next %}
+<a class="material-pager-item material-pager-next" href="{{ url_for('student_materials.detail',material_id=material_nav.next.id) }}" rel="next"><strong>Келесі сабақ →</strong><span>{{ material_nav.next.title }}</span></a>
+{% else %}
+<span class="material-pager-item material-pager-next is-disabled" aria-disabled="true"><strong>Келесі сабақ →</strong><span>Бұл — соңғы материал</span></span>
+{% endif %}
+</nav>

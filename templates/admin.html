@@ -1,0 +1,185 @@
+{% extends 'base.html' %}{% block head %}<script src='https://cdn.tailwindcss.com'></script><link rel='stylesheet' href='/static/legacy.css'>{% endblock %}{% block content %}<div class='legacy'>
+
+
+<!-- HEADER -->
+
+
+
+
+
+<!-- MAIN -->
+
+<div class="legacy-main">
+
+
+    <h2 class="text-2xl font-bold mb-6">
+
+        Жалпы статистика
+
+    </h2>
+
+
+
+    <!-- STATISTICS -->
+
+    <div class="grid md:grid-cols-4 gap-6">
+
+
+        <!-- STUDENTS -->
+
+        <div class="bg-white p-6 rounded-2xl shadow">
+
+            <p class="text-gray-500">
+
+                Оқушылар
+
+            </p>
+
+            <h3 class="text-4xl font-bold text-indigo-600 mt-2">
+
+                {{ students_count }}
+
+            </h3>
+
+        </div>
+
+
+
+        <!-- CURATORS -->
+
+        <div class="bg-white p-6 rounded-2xl shadow">
+
+            <p class="text-gray-500">
+
+                Кураторлар
+
+            </p>
+
+            <h3 class="text-4xl font-bold text-green-600 mt-2">
+
+                {{ curators_count }}
+
+            </h3>
+
+        </div>
+
+
+
+        <!-- MATERIALS -->
+
+        <div class="bg-white p-6 rounded-2xl shadow">
+
+            <p class="text-gray-500">
+
+                Материалдар
+
+            </p>
+
+            <h3 class="text-4xl font-bold text-purple-600 mt-2">
+
+                {{ materials_count }}
+
+            </h3>
+
+        </div>
+
+
+
+        <!-- TESTS -->
+
+        <div class="bg-white p-6 rounded-2xl shadow">
+
+            <p class="text-gray-500">
+
+                Тест сұрақтары
+
+            </p>
+
+            <h3 class="text-4xl font-bold text-orange-500 mt-2">
+
+                {{ questions_count }}
+
+            </h3>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- MENU -->
+
+    <h2 class="text-2xl font-bold mt-10 mb-6">
+
+        Басқару
+
+    </h2>
+
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+
+        <a href="#"
+           class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition">
+
+            <h3 class="text-xl font-bold">
+
+                👨‍🎓 Оқушылар
+
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+
+                Оқушыларды басқару
+
+            </p>
+
+        </a>
+
+
+
+        <a href="#"
+           class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition">
+
+            <h3 class="text-xl font-bold">
+
+                👨‍🏫 Кураторлар
+
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+
+                Кураторларды басқару
+
+            </p>
+
+        </a>
+
+
+
+        <a href="/curator"
+           class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition">
+
+            <h3 class="text-xl font-bold">
+
+                📚 Материалдар
+
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+
+                Материалдар мен тесттер
+
+            </p>
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</div>{% endblock %}

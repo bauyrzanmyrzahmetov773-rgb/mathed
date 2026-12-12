@@ -1,0 +1,20 @@
+{% if lesson_nav %}
+<nav class="lesson-pager" aria-label="Сабақтар арасында ауысу">
+  {% if lesson_nav.previous %}
+  <a class="lesson-pager-item" href="{{ url_for('workspace.lesson', material_id=lesson_nav.previous.id) }}" rel="prev">
+    <span class="lesson-pager-label"><span aria-hidden="true">←</span> Алдыңғы сабақ</span>
+    <span class="lesson-pager-title">{{ lesson_nav.previous.title }}</span>
+  </a>
+  {% else %}
+  <span class="lesson-pager-item is-disabled" aria-disabled="true"><span class="lesson-pager-label">← Алдыңғы сабақ</span><span class="lesson-pager-title">Бұл — алғашқы сабақ</span></span>
+  {% endif %}
+  {% if lesson_nav.next %}
+  <a class="lesson-pager-item lesson-pager-next" href="{{ url_for('workspace.lesson', material_id=lesson_nav.next.id) }}" rel="next">
+    <span class="lesson-pager-label">Келесі сабақ <span aria-hidden="true">→</span></span>
+    <span class="lesson-pager-title">{{ lesson_nav.next.title }}</span>
+  </a>
+  {% else %}
+  <span class="lesson-pager-item lesson-pager-next is-disabled" aria-disabled="true"><span class="lesson-pager-label">Келесі сабақ →</span><span class="lesson-pager-title">Бұл — соңғы сабақ</span></span>
+  {% endif %}
+</nav>
+{% endif %}

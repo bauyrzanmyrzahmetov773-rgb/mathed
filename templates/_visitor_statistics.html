@@ -1,0 +1,9 @@
+<section id="panel-statistics" role="tabpanel" aria-labelledby="tab-statistics" class="curator-panel" hidden>
+{% set stats = visitor_statistics() %}{% if stats %}
+<div class="section-intro"><h1>Статистика</h1><p>Сайтқа кіру көрсеткіштері · Қазақстан уақыты (UTC+5)</p></div>
+<div class="curator-metrics">
+{% for card in stats.cards %}<div class="curator-form-card"><h2>{{ card.label }}</h2><p><strong>{{ card.accounts }}</strong> кірген пайдаланушы</p><p><strong>{{ card.guests }}</strong> қонақ браузері</p><p><strong>{{ card.views }}</strong> бет қаралымы</p></div>{% endfor %}
+</div>
+<div class="curator-form-card"><h2>Күндер бойынша</h2><p class="muted">Бір аккаунт кезең ішінде бір рет есептеледі. Қонақтар браузер бойынша бөлек саналады; кейін аккаунтқа кірсе, екі санатта да болуы мүмкін. Куратордың қаралымдары есептелмейді.</p><p class="tiny muted">Есептеу басталған күн: {{ stats.started }}. Бұрынғы кірулер туралы дерек жоқ. Бетті жаңартқанда көрсеткіштер жаңарады.</p>
+<div style="overflow-x:auto"><table style="width:100%;text-align:left"><thead><tr><th>Күн</th><th>Пайдаланушылар</th><th>Қонақ браузерлері</th><th>Қаралымдар</th></tr></thead><tbody>{% for day, accounts, guests, views in stats.daily %}<tr><td>{{ day }}</td><td>{{ accounts }}</td><td>{{ guests }}</td><td>{{ views }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}</section>

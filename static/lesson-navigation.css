@@ -1,0 +1,11 @@
+.lesson-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.lesson-pager-item{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;padding:18px 20px;border:1px solid #cce5ed;border-radius:18px;background:#fff;color:#1b596b;text-decoration:none;transition:background .18s ease,transform .18s ease,border-color .18s ease}
+.lesson-pager-item[href]:hover{background:#e9f7fb;border-color:#24b1d5;transform:translateY(-2px)}
+.lesson-pager-item[href]:active{transform:translateY(0) scale(.98)}
+.lesson-pager-item:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.lesson-pager-label{font-weight:700;font-size:16px;line-height:1.4}
+.lesson-pager-title{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.lesson-pager-next{text-align:right;background:#edf8fc}
+.lesson-pager-item.is-disabled{background:#f3f5f6;color:#65777e;border-color:#e1e7ea}
+@media(max-width:480px){.lesson-pager{gap:10px;margin:16px 0}.lesson-pager-item{padding:14px 12px;border-radius:14px}.lesson-pager-label{font-size:14px}.lesson-pager-title{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.lesson-pager-item{transition:none}.lesson-pager-item[href]:hover,.lesson-pager-item[href]:active{transform:none}}

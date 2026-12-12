@@ -1,0 +1,15 @@
+{% macro answer_fields(item=none, values=none) %}
+{% set options=values.options if values else (item.answer_options if item else ['','','','','']) %}
+{% set correct=values.correct_answer|string if values else (item.correct_answer|string if item else '') %}
+<section class="answer-editor gap-top" data-answer-editor>
+<div class="answer-editor-toolbar"><div><strong>Жауап нұсқалары</strong><p class="tiny" data-answer-status aria-live="polite">{{ options|length }} жауап · ең азы 2, ең көбі 8</p></div><div class="answer-editor-actions"><button class="button small" type="button" data-answer-add {% if options|length>=8 %}disabled{% endif %} aria-label="Жауап қосу" title="Жауап қосу">+</button></div></div>
+<input type="hidden" name="option_count" value="{{ options|length }}" data-answer-count>
+<div class="curator-fields two">
+{% for i in range(1,9) %}{% set active=i<=options|length %}{% set origin=values.origins[i-1] if values and values.origins is defined and active else (i if active else 0) %}<div class="option-field" data-answer-row="{{ i }}" {% if not active %}hidden{% endif %}>
+<button type="button" class="answer-corner-remove" aria-label="Осы жауапты өшіру" title="Осы жауапты өшіру">−</button><input type="hidden" name="answer_origin" value="{{ origin }}" data-answer-origin><label class="correct-choice"><input type="radio" name="correct_answer" value="{{ i }}" {% if correct==i|string %}checked{% endif %} {% if active %}required{% else %}disabled{% endif %}><span>✓ Дұрыс жауап</span></label>
+<label for="choice-option-{{ i }}">{{ 'ABCDEFGH'[i-1] }} — {{ i }}-нұсқа</label>
+<input id="choice-option-{{ i }}" name="option{{ i }}" maxlength="200" placeholder="Жауапты жазыңыз" value="{{ options[i-1] if active else '' }}" data-answer-text {% if item and origin in item.image_options %}data-has-image="1"{% endif %} {% if active %}{% if not item or i not in item.image_options %}required{% endif %}{% else %}disabled{% endif %}>
+{% if item and origin in item.image_options %}<img class="answer-existing-image" src="/question-option-image/{{ item.id }}/{{ origin }}" alt="{{ 'ABCDEFGH'[i-1] }} жауабының суреті">{% endif %}
+</div>{% endfor %}
+</div><p class="tiny" data-answer-warning role="status"></p></section>
+{% endmacro %}

@@ -1,0 +1,26 @@
+/* Compact controls stay above the navigation and do not cover its buttons. */
+body { padding-top: 42px; }
+.display-controls { position: absolute; z-index: 30; top: 6px; right: 12px; display: flex; gap: 2px; padding: 3px; border: 1px solid #dce8ec; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px #19383e0a; }
+.display-controls button { display: grid; place-items: center; width: 32px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #72858e; cursor: pointer; transition: background .18s, color .18s, transform .18s; }
+.display-controls svg { width: 17px; height: 17px; }
+.display-controls button:hover { background: #edf7fa; color: #1298bd; }
+.display-controls button:active { transform: scale(.92); }
+.display-controls button[aria-pressed="true"] { background: #dff5fb; color: #087e9e; }
+.display-controls button:focus-visible { outline: 2px solid #087e9e; outline-offset: 2px; }
+.display-mode-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-display-mode="phone"] body { width: min(100%, 430px); min-width: 0; margin: 0 auto; font-size: 14px; }
+html[data-display-mode="phone"] .topbar { margin-top: 12px; }
+html[data-display-mode="phone"] .page { min-width: 0; }
+html[data-display-mode="phone"] .page h1 { font-size: clamp(27px, 7vw, 32px); }
+html[data-display-mode="phone"] .page h2 { font-size: 24px; }
+html[data-display-mode="phone"] .page h3 { font-size: 19px; }
+html[data-display-mode="phone"] input,
+html[data-display-mode="phone"] select,
+html[data-display-mode="phone"] textarea { max-width: 100%; font-size: 16px; }
+html[data-display-mode="phone"] img,
+html[data-display-mode="phone"] video,
+html[data-display-mode="phone"] iframe { max-width: 100%; }
+html[data-display-mode="phone"] #contact-tools { margin: 24px 14px !important; padding: 22px !important; }
+html[data-display-mode="phone"] .footer { margin-left: 20px; margin-right: 20px; }
+html[data-display-mode="computer"] body { min-width: 1200px; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .display-controls button { transition: none; } }

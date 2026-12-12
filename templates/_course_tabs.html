@@ -1,0 +1,4 @@
+<nav class="tabs course-tabs" aria-label="Сабақ бөлімдері">
+<a href="/lessons" class="{{ 'active' if request.path!='/courses' }}" {% if request.path!='/courses' %}aria-current="page"{% endif %}>Сабақтар</a>
+<a href="/courses" class="{{ 'active' if request.path=='/courses' }}" {% if request.path=='/courses' %}aria-current="page"{% endif %}>Курс модульдері</a>
+</nav>

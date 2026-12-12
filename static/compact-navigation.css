@@ -1,0 +1,44 @@
+/* Compact navigation keeps the existing automatic desktop/mobile layout. */
+.header-tools{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto}
+.topbar .header-profile{margin-left:8px}
+.header-tool{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;color:#52717c;background:#f3f8fa;cursor:pointer;list-style:none}
+.header-tool svg{width:22px;height:22px}
+.header-tool:hover,.header-tool[aria-current],details[open]>.header-tool{background:#e2f4fa;color:#087da0}
+.header-tool:focus-visible,.mobile-more>summary:focus-visible{outline:3px solid #2864ff;outline-offset:3px}
+.header-tool::-webkit-details-marker,.mobile-more>summary::-webkit-details-marker{display:none}
+.help-menu{position:relative}
+.help-menu-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(280px,80vw);padding:18px;border:1px solid #dce8ed;border-radius:18px;background:#fff;box-shadow:0 12px 36px #16343d24;z-index:70}
+.help-menu-panel strong{display:block;margin-bottom:8px}
+.help-menu-panel a{display:block;padding:12px 8px;border-radius:10px;font-size:14px}
+.help-menu-panel a:hover{background:#eef7fa}
+.dashboard-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.dashboard-shortcuts a{display:grid;grid-template-columns:32px 1fr;gap:4px 10px;background:#fff;border:1px solid #dce8ed;border-radius:18px;padding:18px;transition:background .18s ease}
+.dashboard-shortcuts a:hover{background:#eff8fb}
+.dashboard-shortcuts a>span{grid-row:span 2;color:#119ec4;font-size:24px}
+.dashboard-shortcuts strong{font-size:15px}.dashboard-shortcuts small{font-size:12px;color:#66808b}
+body .lesson-workspace{grid-template-columns:minmax(0,1fr)}
+.lesson-workspace>div,.lesson-workspace>aside{min-width:0}
+.lesson-workspace>aside{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.lesson-ai-action{justify-self:start;margin:0}
+.mobile-more{display:none}
+.course-tabs{margin:0 0 24px}
+.study-recommendations{margin-top:28px;scroll-margin-top:24px}
+@media(max-width:1000px){.dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .compact-nav.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding-left:10px;padding-right:10px;overflow:visible}
+ .compact-nav .desktop-nav-item{display:none}
+ .compact-nav .mobile-more{display:block;min-width:0}
+ .mobile-more>summary{list-style:none;cursor:pointer;min-height:52px}
+ .mobile-more[open]>summary{color:#2864ff;background:#edf5ff}
+ .more-menu{position:absolute;bottom:calc(100% + 10px);left:10px;right:10px;max-height:65vh;max-height:65dvh;overflow-y:auto;padding:14px;background:#fff;border:1px solid #dce8ed;border-radius:20px;box-shadow:0 -8px 32px #16343d22}
+ .more-menu-title{display:block;padding:6px 12px 12px}
+ .more-menu .bottom-nav-link{justify-content:flex-start;gap:14px;padding:10px 12px;min-height:48px}
+ .more-menu .bottom-nav-label{display:inline;font-size:15px}
+ .more-menu .bottom-nav-unread{right:12px;top:12px}
+ .header-tools{gap:5px}.header-tool{width:36px;height:36px}.topbar .header-profile{margin-left:2px}
+ .dashboard-shortcuts a{padding:14px;grid-template-columns:22px 1fr;gap:6px}
+ .dashboard-shortcuts strong{font-size:14px}.dashboard-shortcuts small{grid-column:1/-1}
+ .lesson-workspace .player{border-radius:16px}
+ .study-recommendations .link-row{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.dashboard-shortcuts a{transition:none}}

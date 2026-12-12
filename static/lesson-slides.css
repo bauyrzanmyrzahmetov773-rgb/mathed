@@ -1,0 +1,7 @@
+.lesson-slide-block{margin:24px 0;min-width:0;scroll-margin-top:24px;padding-top:18px;border-top:1px solid #e1eaf0}
+.lesson-slide-block h3{font-size:20px;overflow-wrap:anywhere}
+.lesson-slide-block .inline-slides{max-width:100%}
+.lesson-slide-block canvas{max-width:100%}
+@media(max-width:480px){.lesson-slide-block h3{font-size:17px}.lesson-slide-block .button{padding:10px 12px}.lesson-slide-block .inline-slides{padding:6px!important}}
+
+.lesson-slide-block .inline-slides,.inline-slides{max-width:720px;margin-left:auto;margin-right:auto}.inline-slides canvas{width:auto!important;height:auto!important;max-width:100%;max-height:560px;margin:0 auto;object-fit:contain}.inline-slides:fullscreen{max-width:none;width:100%;overflow:auto}.inline-slides:fullscreen canvas{max-height:calc(100vh - 100px)}@media(max-width:600px){.inline-slides canvas{max-height:440px}}

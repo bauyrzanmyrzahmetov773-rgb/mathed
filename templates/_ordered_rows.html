@@ -1,0 +1,10 @@
+<div class="learning-rows">
+{% for m in materials %}
+{% set s = lesson_state.get(m.id,{}) if lesson_state is defined else {} %}
+{% set target = url_for('student_materials.detail', material_id=m.id) if row_kind=='materials' else url_for('workspace.lesson',material_id=m.id) %}
+<article class="learning-row">
+<a class="learning-open" href="{{ target }}"><span class="learning-icon" aria-hidden="true">{{ '▤' if row_kind=='materials' else '▶' }}</span><span><strong>{{ m.title }}</strong><small>{{ dict(categories).get(m.category,m.category) }}{% if s.get('completed') %} · ✓ Орындалды{% endif %}</small></span></a>
+<div class="catalog-actions"><a class="learning-action" href="{{ target }}">{{ 'Материалды ашу' if row_kind=='materials' else 'Сабақты ашу' }} <span aria-hidden="true">→</span></a>
+{% if lesson_state is defined %}<button class="save-button" data-lesson="{{ m.id }}" data-field="saved" aria-pressed="{{ 'true' if s.get('saved') else 'false' }}" aria-label="Сабақты сақтау">{{ '♥' if s.get('saved') else '♡' }}</button>{% endif %}
+{% if session.get('is_curator') %}<a class="button secondary small" href="{{ '/curator/lesson/' if m.file_type in ['video','link'] else '/curator/material/' }}{{ m.id }}/edit">Өңдеу</a><form method="post" action="/curator/material/{{ m.id }}/delete" onsubmit="return confirm('Осы жазбаны өшіресіз бе?')"><input type="hidden" name="csrf_token" value="{{ workspace_csrf() }}"><button class="button secondary small" style="color:#dc2626" type="submit">Өшіру</button></form>{% endif %}
+</div></article>{% endfor %}</div>

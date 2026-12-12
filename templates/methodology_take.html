@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ attempt.variant }}-тест · {{ title }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static',filename='methodology.css') }}?v=1">{% endblock %}
+{% block content %}
+<a href="{{ url_for('methodology.index') }}">← Барлық тесттер</a>
+<div class="page-heading"><div><span class="eyebrow">МАГИСТРАТУРА</span><h1>{{ title }}</h1><h2>{{ attempt.variant }}-тест</h2><p>Әр сұрақтағы нұсқаулыққа сай бір немесе бірнеше жауапты таңдаңыз.</p></div></div>
+<div class="method-toolbar"><span>Қалған уақыт: <strong id="method-clock" role="timer">45:00</strong></span><span id="method-progress" aria-live="polite">0 / 20 жауап берілді</span><span id="method-save" role="status"></span></div>
+<form id="method-form" method="post" action="{{ url_for('methodology.submit',attempt_id=attempt.id) }}" data-save="{{ url_for('methodology.save',attempt_id=attempt.id) }}" data-remaining="{{ remaining }}">
+<input type="hidden" name="csrf_token" value="{{ workspace_csrf() }}">
+{% for q in questions %}<fieldset class="panel method-question"><legend>{{ loop.index }} / 20 · Сұрақ №{{ q.source_number|default(q.number) }}</legend><h3>{{ q.text }}</h3><p class="method-instruction">{{ 'Бірнеше дұрыс жауапты белгілеңіз.' if q.multiple else 'Бір дұрыс жауапты белгілеңіз.' }}</p>{% for option in q.options %}<label class="method-option"><input type="{{ 'checkbox' if q.multiple else 'radio' }}" name="q_{{ q.number }}" value="{{ loop.index }}" {% if loop.index in answers.get(q.number|string,[]) %}checked{% endif %}><span><b>{{ 'ABCDEFGH'[loop.index0] }}.</b> {{ option }}</span></label>{% endfor %}</fieldset>{% endfor %}
+<div class="panel"><p>Барлық дұрыс жауап толық белгіленсе, сұраққа 1 ұпай беріледі. Жауапсыз сұраққа ұпай берілмейді.</p><button class="button method-start" type="submit">Тестті аяқтау және нәтижені көру ↗</button><p id="method-submit-status" role="status"></p></div></form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='methodology.js') }}?v=1" defer></script>{% endblock %}

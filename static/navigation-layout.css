@@ -1,0 +1,33 @@
+/* Always-open desktop sidebar and automatic phone dock. */
+.brand-sidebar { display: none; }
+html[data-nav-layout="desktop"] .has-bottom-nav { padding-bottom: 0; }
+html[data-nav-layout="desktop"] .has-bottom-nav { padding-left: 246px; }
+html[data-nav-layout="desktop"] .has-bottom-nav .topbar .brand-home { display: none; }
+html[data-nav-layout="desktop"] .brand-sidebar {
+  display: inline-flex; align-items: center; gap: 0; flex-shrink: 0;
+  border: 0; padding: 0; font-family: inherit; background: transparent;
+  cursor: pointer; color: var(--ink, #19383e); text-align: left;
+}
+.brand-sidebar:focus-visible { outline: 2px solid #2864ff; outline-offset: 7px; border-radius: 8px; }
+html[data-nav-layout="desktop"] .brand-sidebar {
+  position: fixed; top: 30px; left: 28px; z-index: 41;
+  width: 204px; min-height: 45px; font-size: 30px;
+}
+html[data-nav-layout="desktop"] .bottom-nav {
+  left: 18px; top: 90px; bottom: auto; transform: none;
+  width: 220px; grid-template-columns: minmax(0,1fr); gap: 3px;
+  padding: 10px; border: 1px solid #e4edf7; border-radius: 22px;
+  max-height: calc(100vh - 108px); max-height: calc(100dvh - 108px);
+  overflow-y: auto; overscroll-behavior: contain;
+  box-shadow: 0 12px 30px #253e600a;
+}
+html[data-nav-layout="desktop"] .bottom-nav-link { justify-content: flex-start; gap: 12px; padding: 0 12px; min-height: 49px; border-radius: 13px; }
+html[data-nav-layout="desktop"] .bottom-nav-link svg { flex: 0 0 22px; width: 22px; height: 22px; }
+html[data-nav-layout="desktop"] .bottom-nav-label { display: inline; color: inherit; font-size: 13px; font-weight: 600; line-height: 1.4; }
+html[data-nav-layout="desktop"] .bottom-nav-unread { right: 3px; top: 2px; }
+html[data-nav-layout="desktop"] .has-bottom-nav .toast { bottom: 24px; }
+html[data-nav-layout="mobile"] .bottom-nav-link svg { width: 21px; height: 21px; }
+.platform-identity { flex: 1; min-width: 0; color: #19383e; }
+.platform-identity strong { display: block; font-size: clamp(18px, 1.7vw, 25px); line-height: 1.35; font-weight: 800; overflow-wrap: anywhere; }
+html[data-nav-layout="mobile"] .platform-identity { flex-basis: 100%; order: 3; margin-top: 12px; }
+html[data-nav-layout="mobile"] .platform-identity strong { font-size: 15px; line-height: 1.45; }

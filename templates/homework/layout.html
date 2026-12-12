@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Үй тапсырмасы — MathEd{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='homework.css') }}?v=1">{% endblock %}
+{% block content %}<div class="hw">{% block homework %}{% endblock %}</div>
+<dialog id="hw-viewer" aria-labelledby="hw-viewer-title"><div class="hw-viewer-bar"><strong id="hw-viewer-title">Оқушының жұмысы</strong><div><button type="button" data-zoom="out" aria-label="Кішірейту">−</button><output id="hw-zoom-label">100%</output><button type="button" data-zoom="in" aria-label="Үлкейту">+</button><button type="button" data-zoom="reset">Бастапқы өлшем</button><button type="button" id="hw-close">Жабу ×</button></div></div><div class="hw-image-area"><img id="hw-full-image" alt="Орындалған жұмыстың үлкейтілген суреті"></div></dialog>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='homework.js') }}?v=2" defer></script>{% endblock %}

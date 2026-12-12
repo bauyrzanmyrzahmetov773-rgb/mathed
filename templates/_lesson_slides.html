@@ -1,0 +1,15 @@
+{% for slide in related if slide.file_type in ['pdf','word','document'] %}
+<section class="lesson-slide-block" id="slide-{{ slide.id }}" aria-labelledby="slide-title-{{ slide.id }}">
+  <h3 id="slide-title-{{ slide.id }}">{{ slide.title }}</h3>
+  {% if session.get('is_curator') %}<div class="flex" style="gap:12px"><a href="/curator/material/{{ slide.id }}/edit">Өңдеу</a><form action="/curator/material/{{ slide.id }}/delete" method="post" onsubmit="return confirm('Осы материалды өшіресіз бе?')"><input type="hidden" name="csrf_token" value="{{ workspace_csrf() }}"><button class="button secondary small" style="color:#dc2626">Өшіру</button></form></div>{% endif %}
+  {% set safe_path = slide_source(slide) %}
+  {% if not safe_path %}
+  <p>Слайд файлы қолжетімсіз. Кураторға хабарласыңыз.</p>
+  {% elif is_word_material(slide) %}{% set word_item=slide %}{% include '_word_viewer.html' %}{% elif slide.file_type == 'pdf' %}
+  {% include '_pdf_viewer.html' %}
+  {% else %}
+  <p>Осы сабақтың слайд файлы. Бет ішінде қарау үшін PDF нұсқасы қажет.</p>
+  <a class="button secondary small" href="{{ safe_path }}" download>Слайдты жүктеу ↓</a>
+  {% endif %}
+</section>
+{% endfor %}

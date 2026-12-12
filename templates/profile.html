@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Менің профилім · MathEd{% endblock %}
+{% block content %}
+{% set heading='Менің профилім' %}{% set description='Суретіңді қосып, жеке деректеріңді басқар.' %}{% include '_heading.html' %}
+<section class="panel profile-card personal-profile">
+  <div class="profile-photo-heading">
+    <span class="avatar profile-photo-large" id="profile-preview">{% if profile_photo_url() %}<img src="{{ profile_photo_url() }}" alt="Менің профиль суретім">{% else %}{{ current_user.name[:1]|upper }}{% endif %}</span>
+    <div><h2>{{ current_user.name }}</h2><span class="tag">{{ {'student':'Оқушы','curator':'Куратор','admin':'Әкімші'}.get(current_user.role,'Оқушы') }}</span></div>
+  </div>
+  <form method="post" action="/profile/photo" enctype="multipart/form-data" class="profile-photo-form">
+    <input type="hidden" name="csrf_token" value="{{ workspace_csrf() }}">
+    <label class="field-label" for="profile-photo">Профиль суреті</label>
+    <p class="tiny" id="photo-help">JPG, PNG немесе WebP · 5 МБ дейін. Суреттің ортасы дөңгелек пішінде көрсетіледі.</p>
+    <input type="file" id="profile-photo" name="photo" accept="image/jpeg,image/png,image/webp" required aria-describedby="photo-help photo-status" class="profile-file-input">
+    <div class="profile-photo-actions"><label for="profile-photo" class="button secondary">Сурет таңдау</label><button class="button" type="submit">Суретті сақтау</button></div>
+    <p class="tiny" id="photo-status" role="status"></p>
+  </form>
+  {% if profile_photo_url() %}<form method="post" action="/profile/photo/remove"><input type="hidden" name="csrf_token" value="{{ workspace_csrf() }}"><button type="submit" class="profile-remove">Суретті өшіру</button></form>{% endif %}
+  <form class="stack-form profile-details" method="post" action="/update-profile">
+    <input type="hidden" name="csrf_token" value="{{ workspace_csrf() }}">
+    <label class="field-label" for="name">Аты-жөнің</label><input id="name" name="name" value="{{ current_user.name }}" maxlength="100" required>
+    <label class="field-label" for="username">Логин</label><input id="username" value="{{ current_user.email }}" readonly>
+    <p class="tiny">Логинді тек куратор өзгерте алады.</p><button class="button" type="submit">Өзгерістерді сақтау</button>
+  </form>
+  <div class="profile-session"><div><h3>Аккаунттан шығу</h3><p class="tiny">Қайта кіру үшін логин мен құпиясөз қажет болады.</p></div><form method="post" action="/profile/sign-out"><input type="hidden" name="csrf_token" value="{{ workspace_csrf() }}"><button class="button profile-signout" type="submit">Шығу ↗</button></form></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/profile-photos.js?v=1" defer></script>{% endblock %}

@@ -1,0 +1,8 @@
+(() => {
+ document.querySelectorAll('[data-answer-editor]').forEach(editor=>{
+ const countInput=editor.querySelector('[data-answer-count]'),add=editor.querySelector('[data-answer-add]'),status=editor.querySelector('[data-answer-status]'),warning=editor.querySelector('[data-answer-warning]');
+ let rows=[...editor.querySelectorAll('[data-answer-row]')],count=Number(countInput.value);
+ function paint(){rows.forEach((row,i)=>{const active=i<count;row.hidden=!active;row.querySelectorAll('input').forEach(input=>{input.disabled=!active;input.required=active&&input.type!=='hidden'&&!input.dataset.hasImage;});const radio=row.querySelector('[type=radio]'),input=row.querySelector('[data-answer-text]');radio.value=i+1;input.name='option'+(i+1);input.id='choice-option-'+(i+1);const label=row.querySelector('label[for]');label.htmlFor=input.id;label.textContent='ABCDEFGH'[i]+' — '+(i+1)+'-нұсқа';});countInput.value=count;status.textContent=count+' жауап · ең азы 2, ең көбі 8';}
+ MathEdAnswerControls({container:editor,add,rows:()=>rows.slice(0,count),change:paint,removeRow:row=>{const selected=row.querySelector('[type=radio]').checked;row.querySelector('[type=radio]').checked=false;row.querySelector('[data-answer-text]').value='';row.querySelector('[data-answer-text]').removeAttribute('data-has-image');row.querySelector('[data-answer-origin]').value='0';row.querySelector('.answer-existing-image')?.remove();rows.splice(rows.indexOf(row),1);rows.push(row);row.parentNode.append(row);count--;warning.textContent=selected?'Дұрыс жауап өшірілді. Дұрыс жауапты қайта таңдаңыз.':'Жауап өшірілді.';},addRow:()=>{count++;return rows[count-1];}});
+ });
+})();
